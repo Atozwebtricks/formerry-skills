@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds one Markdown file for agents that cannot install a skill. Served at formerry.io/setup.md.
+// Build a standalone Markdown guide for agents that cannot install the skill.
 // Usage: node scripts/build.mjs > dist/setup.md
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
@@ -19,4 +19,5 @@ const sections = order.map((f) => link(readFileSync(join(base, "references", f +
 process.stdout.write([
   "<!-- Built from the formerry-setup skill by scripts/build.mjs. Edit the skill, not this file. -->",
   link(body).trim(), "---", "# Reference", ...sections,
+  "---", readFileSync(join(base, "LICENSE.txt"), "utf8").trim(),
 ].join("\n\n").trim() + "\n");

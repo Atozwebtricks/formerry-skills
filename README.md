@@ -1,20 +1,41 @@
 # Formerry skills
 
-Agent skills for [Formerry](https://docs.formerry.io), the form backend.
+The [formerry-setup skill](skills/formerry-setup/SKILL.md) helps a coding assistant connect an existing form to [Formerry](https://docs.formerry.io/quickstart) while keeping its design, validation and field names.
 
-| Skill | What it does |
-| --- | --- |
-| [formerry-setup](skills/formerry-setup/SKILL.md) | Connects a website's form to Formerry without changing its design, with or without the Formerry MCP server. |
+**Private preview.** You can install the skill and prepare changes locally. Public submissions and Formerry MCP connections are closed.
 
-During the private preview, prepare changes locally. Public submissions and Formerry MCP connections are closed. The [quickstart](https://docs.formerry.io/quickstart) explains how to prepare an existing form.
+## Install
 
-## Develop
+From the project that contains your website, run
 
 ```sh
-node scripts/check.mjs ../formerry-app   # specification and fact checks
-node scripts/build.mjs > dist/setup.md   # the single-file guide
+npx skills add Atozwebtricks/formerry-skills --skill formerry-setup
 ```
 
-`check.mjs` reads `apps/shared/agent-facts.json` and `setupPrompt()` from formerry-app, so the skill can't drift from what intake accepts.
+Select your coding assistant and the project scope when prompted. The skill works without MCP and installation gives it no access to your Formerry account.
 
-The fact check needs a matching Formerry app checkout. Pass its path explicitly if it lives elsewhere. Build the standalone Markdown guide with Node.js 22 or later.
+## Try it
+
+Open your form in Formerry. Under **Setup → AI assistant**, select **Copy setup prompt**. Paste the prompt into your coding assistant and add the following request.
+
+> Use formerry-setup to connect my contact form. Show me your plan before editing. Keep the design and validation. Prepare the changes locally without publishing or sending a submission.
+
+Review the changes and run your website's checks. Keep submit keys, passwords and other secrets out of chat and browser code.
+
+The skill includes examples for HTML, JavaScript, Astro, React, Next.js, Vue, Nuxt, Svelte, SvelteKit and backend submissions. See [troubleshooting](skills/formerry-setup/references/troubleshooting.md) for common errors.
+
+## Build and verify
+
+Run `npm run build` with Node.js 22 or later to generate `dist/setup.md`. The build needs no dependencies or account credentials.
+
+Maintainers with a matching Formerry app checkout can run the following check. Replace the path with your checkout.
+
+```sh
+node scripts/check.mjs ../formerry-app
+```
+
+It compares the skill with the app's intake rules and setup prompt and checks the skill metadata, license and internal links. See [evaluation fixtures](evals/README.md) for the separate client tests.
+
+## License
+
+[MIT](LICENSE)

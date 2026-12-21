@@ -21,6 +21,9 @@ for (const dir of readdirSync(join(root, "skills"))) {
   const front = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!front) { fail(`${dir}: SKILL.md must start with YAML frontmatter`); continue; }
   const field = (key) => new RegExp(`^${key}:\\s*(.*)$`, "m").exec(front[1])?.[1]?.trim();
+  if (field("license") !== "MIT" ||
+      readFileSync(join(base, "LICENSE.txt"), "utf8") !== readFileSync(join(root, "LICENSE"), "utf8"))
+    fail(`${dir}: include the MIT license with the installed skill`);
   const name = field("name"), description = field("description"), compatibility = field("compatibility");
   if (!name) fail(`${dir}: name is required`);
   else {
