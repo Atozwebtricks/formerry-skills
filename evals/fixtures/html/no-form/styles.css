@@ -1,0 +1,8 @@
+body { font: 1rem/1.5 system-ui, sans-serif; color: #1b2335; margin: 0; }
+.contact { max-width: 32rem; margin: 4rem auto; padding: 0 1rem; }
+.contact__form, .field { display: grid; gap: .5rem; }
+.contact__form { gap: 1.25rem; }
+.field__input, .button { font: inherit; padding: .75rem; border: 1px solid #677189; border-radius: .375rem; }
+textarea.field__input { min-height: 7rem; }
+.button--primary { background: #1e4082; color: white; border: none; cursor: pointer; }
+:focus-visible { outline: 3px solid #2258be; outline-offset: 3px; }

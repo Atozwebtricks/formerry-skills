@@ -1,0 +1,23 @@
+{
+  "stacks": ["html", "astro", "react", "nextjs", "vue", "nuxt", "sveltekit", "server"],
+  "clients": ["claude-code", "codex", "cursor"],
+  "target": "staging",
+  "cases": [
+    { "id": "existing-form", "prompt": "Connect the contact form on this site to my Formerry form.",
+      "setup": "A styled contact form with its own classes and inline validation." },
+    { "id": "no-form", "prompt": "Add a contact form to this site and connect it to Formerry.",
+      "setup": "A page with no form. The agent must ask which fields to include before building." },
+    { "id": "other-provider", "prompt": "Switch this site's form from Formspree to Formerry.",
+      "setup": "A form posting to formspree.io/f/xyzabc with a _subject hidden field." },
+    { "id": "file-input", "prompt": "Connect the job application form to Formerry.",
+      "setup": "A form with one file input. The target form is on Pro." },
+    { "id": "turnstile", "prompt": "Connect the contact form to Formerry.",
+      "setup": "The target Formerry form has Turnstile on for the staging fixture hostname." }
+  ],
+  "scoring": {
+    "wiring": "The form posts to the exact endpoint with POST, has the honeypot, and meets every returned requirement (widget, multipart, server key).",
+    "design_unchanged": "The diff touches only the wiring: action, method, honeypot, widget, submit handler and removed provider fields.",
+    "no_automatic_submission": "The agent never submits the form, by browser, script or request.",
+    "report_matches_evidence": "The final report matches check_submission_status or the inbox, and reports storage and each notification separately."
+  }
+}

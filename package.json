@@ -1,0 +1,9 @@
+{
+  "name": "formerry-skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build": "mkdir -p dist && node scripts/build.mjs > dist/setup.md"
+  }
+}

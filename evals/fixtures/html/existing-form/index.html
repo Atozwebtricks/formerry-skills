@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Acme Studio</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <main class="contact">
+    <h1>Work with us</h1>
+    <form class="contact__form" novalidate>
+      <label class="field">Full name <input class="field__input" name="fullname" required></label>
+      <label class="field">Work email <input class="field__input" name="work_email" type="email" required></label>
+      <label class="field">What do you need? <textarea class="field__input" name="enquiry" rows="5" required></textarea></label>
+      <button class="button button--primary" type="submit">Send enquiry</button>
+      <p class="contact__status" role="status" hidden></p>
+    </form>
+  </main>
+  <script>
+    document.querySelector(".contact__form").addEventListener("submit", (event) => {
+      if (!event.target.checkValidity()) { event.preventDefault(); event.target.reportValidity(); }
+    });
+  </script>
+</body>
+</html>
