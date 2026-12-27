@@ -1,11 +1,11 @@
 {
   "name": "formerry-skills",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
     "check": "node scripts/check.mjs",
-    "build": "mkdir -p dist && node scripts/build.mjs > dist/setup.md"
+    "build": "mkdir -p dist && node scripts/build.mjs > dist/setup.md && node scripts/plugin.mjs"
   }
 }

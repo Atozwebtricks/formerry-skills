@@ -1,14 +1,22 @@
 {
   "name": "formerry",
   "displayName": "Formerry",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Connect a website's existing forms to Formerry without changing their design, then check that submissions arrive and email notifications go out through the Formerry MCP server.",
-  "author": { "name": "Formerry", "url": "https://formerry.io" },
+  "author": {
+    "name": "Formerry",
+    "url": "https://formerry.io"
+  },
   "license": "MIT",
   "homepage": "https://docs.formerry.io/ai",
   "repository": "https://github.com/Atozwebtricks/formerry-skills",
-  "keywords": ["forms", "form backend", "contact form", "mcp"],
-  "icon": "./icon.png",
+  "keywords": [
+    "forms",
+    "form backend",
+    "contact form",
+    "mcp"
+  ],
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.formerry.io/ai",
   "supportUrl": "https://formerry.io/contact",
   "privacyPolicyUrl": "https://formerry.io/privacy",

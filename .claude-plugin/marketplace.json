@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "formerry",
-      "source": "./",
+      "source": "./plugins/formerry",
       "description": "Connect a website's existing forms to Formerry and check submissions through the Formerry MCP server."
     }
   ]
