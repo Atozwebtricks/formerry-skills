@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "formerry": {
+      "type": "http",
+      "url": "https://mcp.formerry.io/mcp"
+    }
+  }
+}

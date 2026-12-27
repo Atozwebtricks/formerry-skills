@@ -1,0 +1,15 @@
+{
+  "name": "formerry",
+  "description": "Formerry's plugin for Claude Code: the formerry-setup skill and the Formerry MCP server.",
+  "owner": {
+    "name": "Formerry",
+    "url": "https://formerry.io"
+  },
+  "plugins": [
+    {
+      "name": "formerry",
+      "source": "./",
+      "description": "Connect a website's existing forms to Formerry and check submissions through the Formerry MCP server."
+    }
+  ]
+}
