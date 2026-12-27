@@ -2,7 +2,7 @@
 
 The [formerry-setup skill](skills/formerry-setup/SKILL.md) helps a coding assistant connect an existing form to [Formerry](https://docs.formerry.io/quickstart) while keeping its design, validation and field names.
 
-**Private preview.** You can install the skill and prepare changes locally. Public submissions and Formerry MCP connections are closed.
+Public submissions and [Formerry MCP](https://docs.formerry.io/ai/mcp) connections are open. The skill also works without MCP.
 
 ## Install
 
