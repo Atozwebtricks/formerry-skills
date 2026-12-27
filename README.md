@@ -38,7 +38,7 @@ The skill includes examples for HTML, JavaScript, Astro, React, Next.js, Vue, Nu
 
 ## Build and verify
 
-Run `npm run build` with Node.js 22 or later to generate `dist/setup.md`. The build needs no dependencies or account credentials.
+Run `npm run build` with Node.js 22 or later to generate `dist/setup.md` and copy the skill into the Claude Code plugin at `plugins/formerry`. Edit the skill in `skills/`, never in the plugin folder. The build needs no dependencies or account credentials.
 
 Maintainers with a matching Formerry app checkout can run the following check. Replace the path with your checkout.
 
@@ -46,7 +46,7 @@ Maintainers with a matching Formerry app checkout can run the following check. R
 node scripts/check.mjs ../formerry-app
 ```
 
-It compares the skill with the app's intake rules and setup prompt and checks the skill metadata, license and internal links. See [evaluation fixtures](evals/README.md) for the separate client tests.
+It compares the skill with the app's intake rules and setup prompt, checks the skill metadata, license and internal links, and checks that the plugin folder matches `skills/` and holds only files the Claude directory accepts. See [evaluation fixtures](evals/README.md) for the separate client tests.
 
 ## License
 

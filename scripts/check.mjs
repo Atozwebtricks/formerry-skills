@@ -83,6 +83,27 @@ else {
     fail("prompts/setup-prompt.mjs differs from setupPrompt() in formerry-app");
 }
 
+// The Claude Code plugin folder is submitted to the directory on its own. Its skills must match
+// skills/ (npm run build copies them), and community plugins may hold only Markdown, text, JSON
+// and allowed images, with under 500 KiB of text and no reads of the user's credentials.
+const plugin = join(root, "plugins", "formerry");
+const walk = (dir) => readdirSync(dir).flatMap((f) => statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]);
+const relative = (base) => walk(base).map((f) => f.slice(base.length + 1)).sort();
+const source = relative(join(root, "skills")), copy = relative(join(plugin, "skills"));
+if (JSON.stringify(source) !== JSON.stringify(copy) ||
+    source.some((f) => readFileSync(join(root, "skills", f), "utf8") !== readFileSync(join(plugin, "skills", f), "utf8")))
+  fail("plugins/formerry/skills differs from skills/. Run npm run build.");
+let textBytes = 0;
+for (const file of walk(plugin)) {
+  const name = file.slice(plugin.length + 1);
+  if (/\.(png|jpe?g|gif|webp|ico)$/i.test(name)) continue;
+  if (!/\.(md|txt|json)$/i.test(name) && name !== "LICENSE") fail(`plugin: ${name} is not Markdown, text, JSON or an allowed image`);
+  const text = readFileSync(file, "utf8");
+  textBytes += Buffer.byteLength(text);
+  if (/process\.env|import\.meta\.env|\$[A-Z][A-Z0-9_]*_(KEY|TOKEN|SECRET)\b/.test(text)) fail(`plugin: ${name} reads a credential from the user's machine`);
+}
+if (textBytes > 500 * 1024) fail("plugin: text files exceed 500 KiB");
+
 if (problems.length) {
   console.error(problems.map((p) => "✗ " + p).join("\n"));
   process.exit(1);
