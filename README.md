@@ -14,6 +14,18 @@ npx skills add Atozwebtricks/formerry-skills --skill formerry-setup
 
 Select your coding assistant and the project scope when prompted. The skill works without MCP and installation gives it no access to your Formerry account.
 
+### Claude Code plugin
+
+In Claude Code 2.1.275 or later, run
+
+```
+/plugin install formerry --marketplace Atozwebtricks/formerry-skills
+```
+
+In older versions, run `/plugin marketplace add Atozwebtricks/formerry-skills` and then `/plugin install formerry@formerry`.
+
+The plugin adds the skill as `/formerry:formerry-setup` and adds the [Formerry MCP server](https://docs.formerry.io/ai/mcp) at `https://mcp.formerry.io/mcp`. Installing it gives no access to your account. The first time Claude Code uses the server, it opens Formerry's consent page, where you choose the workspace, projects and permissions. You can revoke access at any time under **Connected apps** in Formerry. Removing the plugin doesn't revoke a connection you approved.
+
 ## Try it
 
 Open your form in Formerry. Under **Setup → AI assistant**, select **Copy setup prompt**. Paste the prompt into your coding assistant and add the following request.
