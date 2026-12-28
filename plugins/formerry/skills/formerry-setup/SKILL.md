@@ -21,11 +21,11 @@ Follow these steps in order. Stop and ask when something is unclear. Never submi
 
 ## 2. Look for an existing form provider
 
-Check the form's `action`, its submit handler and the project's dependencies:
+Check the form's `action`, its submit handler and the project's imports:
 
 | Provider | Signs |
 | --- | --- |
-| Formspree | `formspree.io/f/...` action, `@formspree/react` |
+| Formspree | `formspree.io/f/...` action or a Formspree React import |
 | Web3Forms | `api.web3forms.com/submit`, an `access_key` field |
 | Basin | `usebasin.com/f/...` action |
 | Forminit | `forminit.com` endpoint or SDK import |

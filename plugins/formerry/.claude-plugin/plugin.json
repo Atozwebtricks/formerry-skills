@@ -1,7 +1,7 @@
 {
   "name": "formerry",
   "displayName": "Formerry",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Connect a website's existing forms to Formerry without changing their design, then check that submissions arrive and email notifications go out through the Formerry MCP server.",
   "author": {
     "name": "Formerry",

@@ -47,4 +47,4 @@ export function ContactForm() {
 ```
 
 - Keep the component's existing validation and messages. Only the submit wiring changes.
-- For Turnstile, render the widget inside the form (for example with `@marsidev/react-turnstile`) using the returned site key and action, and call its `reset()` after a failure.
+- For Turnstile, render the returned widget inside the form with the returned site key and action. If the site already renders Turnstile, reuse that setup. Reset the widget after a failure.
